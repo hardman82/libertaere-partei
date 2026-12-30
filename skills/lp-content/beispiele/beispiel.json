@@ -1,0 +1,58 @@
+{
+ "format": "4x5",
+ "szenen": [
+  {
+   "typ": "anlass",
+   "kicker": "LP Stamm",
+   "titel": "Beispiel-Anlass",
+   "termin": "Donnerstag, 1. Januar 2030|Beispielort in Zürich|ab 18:00 Uhr",
+   "text": "Ein bis zwei Sätze, worum es geht und wer willkommen ist.",
+   "qr": "https://libertaere-partei.ch/events"
+  },
+  {
+   "typ": "position",
+   "rubrik": "Libertäre Positionen",
+   "titel": "Eigen-|verantwortung",
+   "text": "Jeder Mensch trägt die Folgen seiner Entscheidungen selbst, bei Erfolg wie bei Misserfolg.",
+   "qr": "https://libertaere-partei.ch/politik/positionen/"
+  },
+  {
+   "typ": "spruch",
+   "titel": "Mehr Freiheit. Weniger Staat."
+  },
+  {
+   "typ": "aussage",
+   "kicker": "Freiheit",
+   "titel": "Dein Leben. Dein Eigentum. *Deine Entscheidung.*",
+   "text": "Niemand weiss besser als du, was gut für dich ist."
+  },
+  {
+   "typ": "zahl",
+   "kicker": "Beispielzahl",
+   "zahl": "50 %",
+   "titel": "Hier steht, was die Zahl bedeutet",
+   "quelle": "Quelle: Stelle, Jahr"
+  },
+  {
+   "typ": "parolen",
+   "datum": "Abstimmung|vom 1. Januar 2030",
+   "vorlagen": [
+    {
+     "titel": "1 Beispiel-Initiative",
+     "text": "Kurze Begründung in einem Satz",
+     "parole": "JA"
+    },
+    {
+     "titel": "2 Beispiel-Gesetz",
+     "text": "Kurze Begründung in einem Satz",
+     "parole": "NEIN"
+    }
+   ]
+  },
+  {
+   "typ": "schluss",
+   "titel": "Wir lieben *Freiheit.*",
+   "text": "Mach mit!"
+  }
+ ]
+}
