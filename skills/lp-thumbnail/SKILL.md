@@ -26,7 +26,7 @@ Abgrenzung: Ideen, Hochformat, Serien und Reels macht `lp-content`. Veröffentli
 | Zweck | Canva-Design | ID |
 |---|---|---|
 | Anlass mit Stimmungsbild und QR-Code (Standard) | Glühwein 2026 | `DAHWY1qYo1c` |
-| Anlass mit Referat, ohne Porträt | Supporter-Veranstaltung Zanetti 14.01.2027 | `DAHfShD1mA4` |
+| Anlass mit Referat, freigestelltes Porträt auf Gelb, QR-Code | Supporter-Veranstaltung Zanetti 14.01.2027 | `DAHfShD1mA4` |
 | Referat mit Porträt im gekippten Foto | LP Stamm David Dürr | `DAHGEPBFyoo` |
 | Referat mit freigestelltem Porträt | Christophe Luettmann | `DAHJLEAlAnQ` |
 | Libertäre Position | Positionen | `DAHewZjGKpQ` |
@@ -42,10 +42,12 @@ Alle aktuellen Designs: https://www.canva.com/projects/recents. Fehlt die Canva-
 
 | Block | Grösse | Oberkante bei 2-zeiligem Titel |
 |---|---|---|
-| Rubrik, fett, schwarz (z. B. «LP Stamm») | 43 | 335 |
-| Titel, fett, gelb | 66, einzeilig 75 | 402 |
-| Datum, Zeiten, Ort, je eine Zeile, höchstens 5 | 41, bei 3 Zeilen 45 | 602 |
-| Zusatztext, wichtigste Angabe fett | 32 | 925 |
+| Titel = Name des Anlasses, fett, gelb, am grössten | 74 | 345 |
+| Referent, fett, schwarz («mit Referat von …») | 42 | 560 |
+| Datum, Zeiten, Ort, je eine Zeile, höchstens 5 | 35 | 650 |
+| Zusatztext, wichtigste Angabe fett | 31 | 925 |
+
+- Rangfolge: zuerst der Anlass, dann der Referent, dann Ablauf und Ort. Bei Anlässen ohne Referent gilt die Aufteilung der Glühwein-Vorlage.
 
 - Textzeilen enden vor der gelben Fläche. Lange Zeilen umbrechen oder kürzen, nicht verkleinern.
 - Schweizer Rechtschreibung: ss statt ß, «Guillemets», Zeiten als 18:15 Uhr.
@@ -53,10 +55,23 @@ Alle aktuellen Designs: https://www.canva.com/projects/recents. Fehlt die Canva-
 
 ## Bild
 
-1. Von der Person geliefertes oder in Canva vorhandenes LP-Foto. Anhänge mit `create-upload-url` hochladen.
+1. Von der Person geliefertes oder in Canva vorhandenes LP-Foto. Bei einem Referat ist das Porträt des Referenten die erste Wahl. Fehlt es, danach fragen.
 2. Sonst ein neutrales Stimmungsbild ohne Menschen mit `generate-image` (quadratisch, ohne Text und Logos). Im Chat sagen, dass es KI-generiert ist.
 
 Porträts von Referenten nie aus dem Internet holen oder mit KI erzeugen, sondern die Person um ein Foto bitten. Gesicht, Körper und Kleidung nicht verändern. Keine KI-Bilder, die einen bestimmten Ort oder Anlass vortäuschen.
+
+### Porträt einsetzen
+
+1. **Freistellen**, wenn der Hintergrund hell ist, weil er sonst mit dem weissen Grund verschwimmt. `remove-background` braucht Canva Pro. Ohne Pro lokal mit `rembg` (Modell `isnet-general-use`) freistellen und feine Haare am Rand kontrollieren.
+2. **Ausrichten.** Der Bildrahmen der Vorlage ist quadratisch und um 10,9 Grad nach links gekippt. Damit die Person gerade steht, sie in einem transparenten Quadrat (1400 × 1400) um 10,9 Grad nach rechts drehen. Über den Haaren Platz lassen, die Kleidung muss die Unterkante des Rahmens ganz füllen. Als PNG speichern.
+3. **Hochladen**, siehe unten, und mit `update_fill` in den Rahmen setzen. Den Alternativtext anpassen.
+
+### Bild in Canva hochladen
+
+1. `create-upload-url` und die Datei an diese Adresse senden.
+2. Ist diese Verbindung gesperrt, über Claude in Chrome in einem neuen Tab: https://www.canva.com/folder/uploads öffnen, «Neues Element hinzufügen» anklicken, das Dateifeld bei «Dateien hochladen» suchen und mit `file_upload` füllen (höchstens 3,8 MB). Nicht auf «Dateien hochladen» klicken. Den Tab danach schliessen.
+3. Die Medien-ID mit `list-folder-items` (Ordner `uploads`, neueste zuerst) holen.
+4. Geht beides nicht, die Person bitten, das Bild selbst in Canva hochzuladen.
 
 ## Prüfliste
 
@@ -64,6 +79,7 @@ Porträts von Referenten nie aus dem Internet holen oder mit KI erzeugen, sonder
 - Angaben stimmen mit dem Input überein, Wochentag passt zum Datum
 - Nichts abgeschnitten, überdeckt oder über der gelben Fläche
 - QR-Code und Webadresse sichtbar, falls in der Vorlage
+- Porträt gerade, Kopf nicht angeschnitten, saubere Kanten
 
 Canva meldet bei diesen Vorlagen immer Überlappungen, weil es bei gekippten Flächen mit deren ungedrehten Rahmen rechnet. Zeigt die Vorschau keinen echten Fehler, mit `commit_despite_warnings: true` speichern. Echte Überlappungen zuerst beheben.
 
